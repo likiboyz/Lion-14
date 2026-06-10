@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LION·14 — Plateforme territoriale du XIVe arrondissement de Paris</title>
+<meta name="description" content="LION·14 — toute l'intelligence du 14e arrondissement de Paris : quartiers, monuments, catacombes, mémoire, culture, vie locale, transports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#05060a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="grid-bg" aria-hidden="true"></canvas>
+
+<!-- ════════ NAV ════════ -->
+<header class="nav">
+  <a class="nav__logo" href="#hero">
+    <span class="nav__sigil">▲</span> LION<span class="gold">·</span>14
+  </a>
+  <nav class="nav__links">
+    <a href="#data">Données</a>
+    <a href="#territoire">Territoire</a>
+    <a href="#monuments">Monuments</a>
+    <a href="#memoire">Mémoire</a>
+    <a href="#culture">Culture</a>
+    <a href="#vie">Vie locale</a>
+    <a href="#reseau">Réseau</a>
+    <a href="#pratique">Pratique</a>
+  </nav>
+  <div class="nav__status mono">
+    <span class="pulse"></span> SYSTÈME ACTIF · <span id="clock">--:--:--</span>
+  </div>
+</header>
+
+<!-- ════════ HERO ════════ -->
+<section id="hero" class="hero">
+  <div class="hero__radar" aria-hidden="true">
+    <svg viewBox="0 0 600 600">
+      <circle cx="300" cy="300" r="280" class="radar-ring"/>
+      <circle cx="300" cy="300" r="210" class="radar-ring"/>
+      <circle cx="300" cy="300" r="140" class="radar-ring"/>
+      <circle cx="300" cy="300" r="70"  class="radar-ring"/>
+      <line x1="300" y1="10" x2="300" y2="590" class="radar-axis"/>
+      <line x1="10" y1="300" x2="590" y2="300" class="radar-axis"/>
+      <g class="radar-sweep"><path d="M300,300 L300,20 A280,280 0 0,1 440,57 Z"/></g>
+      <circle cx="300" cy="300" r="6" class="radar-core"/>
+    </svg>
+  </div>
+  <div class="hero__inner">
+    <p class="kicker mono">PLATEFORME TERRITORIALE // PARIS · SECTEUR SUD</p>
+    <h1 class="hero__title">LION<span class="gold">·</span>14</h1>
+    <p class="hero__sub">XIV<sup>e</sup> ARRONDISSEMENT DE PARIS</p>
+    <p class="hero__desc">
+      Du Lion de Belfort aux profondeurs des Catacombes, de Montparnasse à la porte d'Orléans —
+      toute l'intelligence d'un territoire, agrégée en une seule interface.
+    </p>
+    <div class="hero__coords mono">
+      <span>48.8339° N — 2.3265° E</span>
+      <span>PLACE DENFERT-ROCHEREAU</span>
+      <span>ALT. 52 M</span>
+    </div>
+    <a class="btn" href="#data">ACCÉDER AUX DONNÉES <span class="btn__arrow">↓</span></a>
+  </div>
+</section>
+
+<!-- ════════ TICKER ════════ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track mono" id="ticker-track">
+    <span>POPULATION ≈ 136 000 HAB.</span>
+    <span>SUPERFICIE 5,64 KM²</span>
+    <span>DENSITÉ ≈ 24 100 HAB/KM²</span>
+    <span>4 QUARTIERS ADMINISTRATIFS</span>
+    <span>LION DE BELFORT — BARTHOLDI, 1880</span>
+    <span>CATACOMBES — 6 MILLIONS DE PARISIENS REPOSENT SOUS VOS PIEDS</span>
+    <span>TOUR MONTPARNASSE — 210 M</span>
+    <span>PARC MONTSOURIS — 15,5 HA</span>
+    <span>MÉTRO 4 · 6 · 13 — RER B — TRAM T3A</span>
+    <span id="ticker-meteo">MÉTÉO PARIS — ACQUISITION…</span>
+    <span>MÉRIDIEN DE PARIS — TRAVERSE L'OBSERVATOIRE DEPUIS 1667</span>
+    <span>CIMETIÈRE DU MONTPARNASSE — 19 HA DE MÉMOIRE</span>
+  </div>
+</div>
+
+<!-- ════════ 01 DONNÉES ════════ -->
+<section id="data" class="section">
+  <div class="section__head">
+    <span class="section__index mono">01</span>
+    <h2>DONNÉES TERRITORIALES</h2>
+    <span class="section__tag mono">[ CHIFFRES CLÉS ]</span>
+  </div>
+  <div class="stats">
+    <div class="panel stat reveal"><span class="stat__value mono" data-count="136000">0</span><span class="stat__label">HABITANTS</span></div>
+    <div class="panel stat reveal"><span class="stat__value mono" data-count="564" data-suffix=" ha">0</span><span class="stat__label">SUPERFICIE</span></div>
+    <div class="panel stat reveal"><span class="stat__value mono" data-count="24100">0</span><span class="stat__label">HAB / KM²</span></div>
+    <div class="panel stat reveal"><span class="stat__value mono" data-count="4">0</span><span class="stat__label">QUARTIERS</span></div>
+    <div class="panel stat reveal"><span class="stat__value mono" data-count="210" data-suffix=" m">0</span><span class="stat__label">POINT CULMINANT BÂTI — TOUR MONTPARNASSE</span></div>
+    <div class="panel stat reveal"><span class="stat__value mono" data-count="6000000">0</span><span class="stat__label">ÂMES DANS LES CATACOMBES</span></div>
+    <div class="panel stat reveal"><span class="stat__value mono" data-count="1860">0</span><span class="stat__label">ANNÉE DE CRÉATION DE L'ARRONDISSEMENT</span></div>
+    <div class="panel stat reveal"><span class="stat__value mono" data-count="15" data-suffix="+">0</span><span class="stat__label">STATIONS DE MÉTRO</span></div>
+  </div>
+</section>
+
+<!-- ════════ 02 TERRITOIRE ════════ -->
+<section id="territoire" class="section">
+  <div class="section__head">
+    <span class="section__index mono">02</span>
+    <h2>TERRITOIRE</h2>
+    <span class="section__tag mono">[ 4 QUARTIERS — REPRÉSENTATION SCHÉMATIQUE ]</span>
+  </div>
+  <div class="territoire">
+    <div class="territoire__map panel reveal">
+      <svg viewBox="0 0 400 360" id="map-svg">
+        <polygon data-q="q53" class="zone" points="120,20 260,20 290,120 200,150 110,120"/>
+        <polygon data-q="q55" class="zone" points="200,150 290,120 330,230 240,260"/>
+        <polygon data-q="q56" class="zone" points="110,120 200,150 240,260 90,250 60,170"/>
+        <polygon data-q="q54" class="zone" points="90,250 240,260 330,230 310,330 110,330"/>
+        <circle cx="245" cy="95" r="5" class="map-poi"/>
+        <text x="255" y="90" class="map-label mono">★ DENFERT</text>
+        <text x="150" y="70" class="map-num mono">53</text>
+        <text x="265" y="190" class="map-num mono">55</text>
+        <text x="140" y="200" class="map-num mono">56</text>
+        <text x="200" y="305" class="map-num mono">54</text>
+      </svg>
+      <p class="map-caption mono">SURVOL = IDENTIFICATION DE ZONE</p>
+    </div>
+    <div class="territoire__list">
+      <article class="panel quartier reveal" id="q53">
+        <span class="mono gold">ZONE 53</span>
+        <h3>MONTPARNASSE</h3>
+        <p>Le cœur battant. La gare, la tour, les cafés des Années folles, le boulevard où Picasso, Modigliani et Hemingway refaisaient le monde.</p>
+      </article>
+      <article class="panel quartier reveal" id="q55">
+        <span class="mono gold">ZONE 55</span>
+        <h3>PETIT-MONTROUGE</h3>
+        <p>Autour d'Alésia et de l'église Saint-Pierre-de-Montrouge. Commerces, vie de village, et le Lion qui monte la garde au nord.</p>
+      </article>
+      <article class="panel quartier reveal" id="q56">
+        <span class="mono gold">ZONE 56</span>
+        <h3>PLAISANCE</h3>
+        <p>L'âme populaire du 14e. Rue Raymond-Losserand, rue des Thermopyles, Pernety : pavés, ateliers et solidarité de quartier.</p>
+      </article>
+      <article class="panel quartier reveal" id="q54">
+        <span class="mono gold">ZONE 54</span>
+        <h3>PARC-DE-MONTSOURIS</h3>
+        <p>Le poumon vert. Le parc, la Cité internationale universitaire, le réservoir de Montsouris et les villas d'artistes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 03 MONUMENTS ════════ -->
+<section id="monuments" class="section">
+  <div class="section__head">
+    <span class="section__index mono">03</span>
+    <h2>MONUMENTS &amp; LIEUX DE POUVOIR</h2>
+    <span class="section__tag mono">[ 9 SITES MAJEURS ]</span>
+  </div>
+  <div class="cards">
+    <article class="panel card reveal card--featured">
+      <span class="card__id mono">SITE-001 · EMBLÈME</span>
+      <h3>LE LION DE BELFORT</h3>
+      <p>Place Denfert-Rochereau. Réplique en cuivre martelé, signée Auguste Bartholdi (1880), du Lion de Belfort — hommage à la résistance de la ville en 1870-71. C'est LE symbole du 14e. Notre symbole.</p>
+      <span class="card__meta mono">BARTHOLDI · 1880 · CUIVRE MARTELÉ</span>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">SITE-002</span>
+      <h3>LES CATACOMBES</h3>
+      <p>L'ossuaire municipal le plus célèbre du monde. 1,7 km de galeries ouvertes au public, les restes d'environ six millions de Parisiens transférés depuis 1786. Entrée : place Denfert-Rochereau.</p>
+      <span class="card__meta mono">PROFONDEUR ≈ 20 M · OUVERT AU PUBLIC DEPUIS 1809</span>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">SITE-003</span>
+      <h3>TOUR MONTPARNASSE</h3>
+      <p>210 mètres, 59 étages, inaugurée en 1973. Détestée ou adorée, elle offre la plus belle vue de Paris — la seule d'où on ne la voit pas, disent les mauvaises langues.</p>
+      <span class="card__meta mono">210 M · 59 ÉTAGES · 1973</span>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">SITE-004</span>
+      <h3>OBSERVATOIRE DE PARIS</h3>
+      <p>Fondé en 1667 sous Louis XIV, plus ancien observatoire au monde encore en activité. Le méridien de Paris le traverse de part en part — suivez les médaillons « ARAGO » scellés dans le sol.</p>
+      <span class="card__meta mono">1667 · MÉRIDIEN DE PARIS</span>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">SITE-005</span>
+      <h3>CIMETIÈRE DU MONTPARNASSE</h3>
+      <p>19 hectares ouverts en 1824. Panthéon à ciel ouvert : Baudelaire, Maupassant, Sartre &amp; Beauvoir, Serge Gainsbourg, Marguerite Duras, Julio Cortázar y reposent.</p>
+      <span class="card__meta mono">19 HA · 1824</span>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">SITE-006</span>
+      <h3>PARC MONTSOURIS</h3>
+      <p>15,5 hectares dessinés sous Haussmann par l'ingénieur Alphand (1869). Lac, cascades, la mire du Sud (repère du méridien) et des pelouses prises d'assaut au premier rayon de soleil.</p>
+      <span class="card__meta mono">15,5 HA · 1869 · STYLE ANGLAIS</span>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">SITE-007</span>
+      <h3>CITÉ INTERNATIONALE UNIVERSITAIRE</h3>
+      <p>34 hectares, une quarantaine de maisons aux architectures du monde entier (Le Corbusier y a signé la Fondation suisse), 12 000 étudiants de 140 nationalités. Une ONU de poche, boulevard Jourdan.</p>
+      <span class="card__meta mono">34 HA · ±40 MAISONS · DEPUIS 1925</span>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">SITE-008</span>
+      <h3>GARE MONTPARNASSE</h3>
+      <p>Porte de l'Ouest et du Sud-Ouest : TGV Atlantique vers la Bretagne, Bordeaux, l'Espagne. Au-dessus des voies : le jardin Atlantique, suspendu et méconnu.</p>
+      <span class="card__meta mono">TGV ATLANTIQUE · JARDIN SUSPENDU</span>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">SITE-009</span>
+      <h3>LA PETITE CEINTURE</h3>
+      <p>L'ancienne voie ferrée qui encerclait Paris. Dans le 14e, un tronçon réaménagé en promenade sauvage entre la porte de Vanves et la rue Didot. Friche, fresques et biodiversité.</p>
+      <span class="card__meta mono">PROMENADE OUVERTE · ACCÈS RUE DIDOT</span>
+    </article>
+  </div>
+</section>
+
+<!-- ════════ 04 MÉMOIRE ════════ -->
+<section id="memoire" class="section">
+  <div class="section__head">
+    <span class="section__index mono">04</span>
+    <h2>MÉMOIRE &amp; ARCHIVES</h2>
+    <span class="section__tag mono">[ CHRONOLOGIE · FIGURES · DOSSIERS ]</span>
+  </div>
+
+  <div class="timeline reveal">
+    <div class="timeline__item"><span class="mono gold">1667</span><p>Louis XIV fonde l'Observatoire de Paris, plein champ au sud de la capitale.</p></div>
+    <div class="timeline__item"><span class="mono gold">1786</span><p>Les ossements des cimetières parisiens saturés sont transférés dans les anciennes carrières : naissance des Catacombes.</p></div>
+    <div class="timeline__item"><span class="mono gold">1824</span><p>Ouverture du cimetière du Montparnasse, alors « cimetière du Sud ».</p></div>
+    <div class="timeline__item"><span class="mono gold">1860</span><p>Annexion des communes limitrophes : le 14e arrondissement est créé, taillé dans Montrouge, Vaugirard et Gentilly.</p></div>
+    <div class="timeline__item"><span class="mono gold">1880</span><p>Le Lion de Bartholdi prend son poste place Denfert-Rochereau.</p></div>
+    <div class="timeline__item"><span class="mono gold">1895</span><p>Une locomotive traverse la façade de la gare Montparnasse. La photo fera le tour du monde.</p></div>
+    <div class="timeline__item"><span class="mono gold">1920s</span><p>Années folles : Montparnasse devient la capitale mondiale de l'art. Picasso, Modigliani, Man Ray, Kiki…</p></div>
+    <div class="timeline__item"><span class="mono gold">1925</span><p>Première maison de la Cité internationale universitaire, boulevard Jourdan.</p></div>
+    <div class="timeline__item"><span class="mono gold">1973</span><p>La tour Montparnasse s'élève. Paris en débat encore.</p></div>
+    <div class="timeline__item"><span class="mono gold">2006</span><p>Le tramway T3 relie les boulevards des Maréchaux, au sud de l'arrondissement.</p></div>
+  </div>
+
+  <div class="memoire__grid">
+    <div class="panel reveal">
+      <h3 class="panel__title">FIGURES DU SECTEUR</h3>
+      <ul class="datalist">
+        <li><strong>Georges Brassens</strong> — vécut impasse Florimont, chez « Jeanne »</li>
+        <li><strong>Lénine</strong> — exilé rue Marie-Rose de 1909 à 1912</li>
+        <li><strong>Alberto Giacometti</strong> — atelier rue Hippolyte-Maindron</li>
+        <li><strong>Henry Miller</strong> — écrivit <em>Tropique du Cancer</em> villa Seurat</li>
+        <li><strong>Jean-Paul Sartre &amp; Simone de Beauvoir</strong> — réunis pour l'éternité au cimetière du Montparnasse</li>
+        <li><strong>Serge Gainsbourg</strong> — sa tombe est la plus visitée du cimetière</li>
+      </ul>
+    </div>
+    <div class="panel reveal">
+      <h3 class="panel__title">DOSSIERS DÉCLASSIFIÉS</h3>
+      <details class="dossier"><summary class="mono">DOSSIER 14-A · LE TRAIN FOU DE 1895</summary><p>22 octobre 1895. L'express Granville-Paris ne freine pas, traverse le buffet de la gare et plonge sur la place de Rennes. Une seule victime, et l'une des photographies les plus célèbres de l'histoire du rail.</p></details>
+      <details class="dossier"><summary class="mono">DOSSIER 14-B · LA LIGNE INVISIBLE</summary><p>Le méridien de Paris — rival historique de Greenwich — coupe l'arrondissement en deux. 135 médaillons de bronze « ARAGO » jalonnent son tracé dans tout Paris. Plusieurs dorment sous vos semelles, autour de l'Observatoire et du parc Montsouris.</p></details>
+      <details class="dossier"><summary class="mono">DOSSIER 14-C · LA VILLE SOUS LA VILLE</summary><p>Sous le 14e s'étend l'un des plus denses réseaux de carrières de Paris. Seuls 1,7 km sont ouverts au public : le reste appartient aux cartographes de l'ombre. L'IGC (Inspection générale des carrières) veille depuis 1777 — elle siège place Denfert.</p></details>
+      <details class="dossier"><summary class="mono">DOSSIER 14-D · LE VILLAGE CACHÉ</summary><p>Rue des Thermopyles, quartier Plaisance : 280 mètres de pavés, de glycines et de maisons basses. Le secret le moins bien gardé — et le mieux préservé — de l'arrondissement.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 05 CULTURE ════════ -->
+<section id="culture" class="section">
+  <div class="section__head">
+    <span class="section__index mono">05</span>
+    <h2>CULTURE</h2>
+    <span class="section__tag mono">[ SCÈNES · ÉCRANS · ATELIERS ]</span>
+  </div>
+  <div class="cards cards--3">
+    <article class="panel card reveal">
+      <span class="card__id mono">CULT-01</span>
+      <h3>LES CAFÉS DES ANNÉES FOLLES</h3>
+      <p>Carrefour Vavin, boulevard du Montparnasse : La Coupole (1927) et sa salle Art déco classée, Le Dôme et ses fruits de mer. Les banquettes ont vu passer tout le XXe siècle.</p>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">CULT-02</span>
+      <h3>THÉÂTRES &amp; SCÈNES</h3>
+      <p>Théâtre Montparnasse, Gaîté-Montparnasse, Bobino : la rue de la Gaîté porte bien son nom depuis le XIXe siècle. Music-hall, rire et création, porte à porte.</p>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">CULT-03</span>
+      <h3>CINÉMAS INDÉPENDANTS</h3>
+      <p>L'Entrepôt (Pernety), Les 7 Parnassiens, le Chaplin Denfert : le 14e défend l'art et essai. Salles de poche, débats, ciné-clubs.</p>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">CULT-04</span>
+      <h3>INSTITUT GIACOMETTI</h3>
+      <p>Rue Victor-Schœlcher, face au cimetière : l'atelier reconstitué du sculpteur dans un hôtel particulier Art déco. L'Homme qui marche est chez lui dans le 14e.</p>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">CULT-05</span>
+      <h3>VILLAS D'ARTISTES</h3>
+      <p>Villa Seurat, villa d'Alésia, rue des Plantes : les ateliers à verrière où travaillèrent Dalí, Soutine, Henry Miller. L'arrondissement-atelier par excellence.</p>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">CULT-06</span>
+      <h3>STREET ART &amp; FRESQUES</h3>
+      <p>Murs peints de Plaisance, fresques de la Petite Ceinture, façades de la rue Raymond-Losserand : la création continue, à ciel ouvert et gratuite.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ════════ 06 VIE LOCALE ════════ -->
+<section id="vie" class="section">
+  <div class="section__head">
+    <span class="section__index mono">06</span>
+    <h2>VIE LOCALE</h2>
+    <span class="section__tag mono">[ MARCHÉS · VERDURE · SOIN ]</span>
+  </div>
+  <div class="memoire__grid">
+    <div class="panel reveal">
+      <h3 class="panel__title">MARCHÉS — FLUX D'APPROVISIONNEMENT</h3>
+      <table class="datatable mono">
+        <tr><td>RUE DAGUERRE</td><td>rue commerçante piétonne — tous les jours</td></tr>
+        <tr><td>EDGAR QUINET</td><td>mercredi &amp; samedi — + marché de la création le dimanche</td></tr>
+        <tr><td>BRUNE</td><td>jeudi &amp; dimanche</td></tr>
+        <tr><td>VILLEMAIN</td><td>mercredi &amp; samedi</td></tr>
+        <tr><td>PUCES DE VANVES</td><td>av. Marc-Sangnier — samedi &amp; dimanche matin, chine légendaire</td></tr>
+      </table>
+    </div>
+    <div class="panel reveal">
+      <h3 class="panel__title">ESPACES VERTS &amp; SPORT</h3>
+      <ul class="datalist">
+        <li><strong>Parc Montsouris</strong> — 15,5 ha, lac et théâtre de verdure</li>
+        <li><strong>Jardin Atlantique</strong> — suspendu au-dessus des voies de la gare</li>
+        <li><strong>Petite Ceinture 14e</strong> — promenade ferroviaire sauvage</li>
+        <li><strong>Square du Serment-de-Koufra</strong> — porte d'Orléans</li>
+        <li><strong>Stade Élisabeth</strong> — athlétisme, foot, tennis, porte d'Orléans</li>
+        <li><strong>Piscine Élisabeth</strong> — bassin historique en plein air l'été</li>
+      </ul>
+    </div>
+    <div class="panel reveal">
+      <h3 class="panel__title">PÔLE SANTÉ — DENSITÉ HOSPITALIÈRE MAXIMALE</h3>
+      <ul class="datalist">
+        <li><strong>Hôpital Cochin</strong> — AP-HP, port-Royal</li>
+        <li><strong>GHU Paris — Sainte-Anne</strong> — psychiatrie &amp; neurosciences, un campus-jardin</li>
+        <li><strong>Hôpital Saint-Joseph</strong> — rue Raymond-Losserand</li>
+        <li><strong>Hôpital La Rochefoucauld</strong> — gériatrie, avenue du Général-Leclerc</li>
+        <li><strong>Institut Sainte-Périne / broca…</strong> — le 14e soigne Paris</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 07 RÉSEAU ════════ -->
+<section id="reseau" class="section">
+  <div class="section__head">
+    <span class="section__index mono">07</span>
+    <h2>RÉSEAU DE TRANSPORT</h2>
+    <span class="section__tag mono">[ CONNECTIVITÉ ]</span>
+  </div>
+  <div class="panel reveal reseau">
+    <div class="reseau__lines">
+      <span class="line line--m4 mono">M4</span>
+      <span class="line line--m6 mono">M6</span>
+      <span class="line line--m13 mono">M13</span>
+      <span class="line line--rb mono">RER B</span>
+      <span class="line line--t3 mono">T3A</span>
+      <span class="line line--tgv mono">TGV</span>
+    </div>
+    <table class="datatable mono">
+      <tr><td>M4</td><td>Montparnasse-Bienvenüe · Vavin · Raspail · Denfert-Rochereau · Mouton-Duvernet · Alésia · Porte d'Orléans</td></tr>
+      <tr><td>M6</td><td>Montparnasse-Bienvenüe · Edgar Quinet · Raspail · Denfert-Rochereau · Saint-Jacques</td></tr>
+      <tr><td>M13</td><td>Montparnasse-Bienvenüe · Gaîté · Pernety · Plaisance · Porte de Vanves</td></tr>
+      <tr><td>RER B</td><td>Denfert-Rochereau · Cité Universitaire — direct aéroports CDG &amp; Orly (via Antony)</td></tr>
+      <tr><td>T3A</td><td>Boulevards des Maréchaux : porte de Vanves ↔ porte d'Orléans ↔ Montsouris</td></tr>
+      <tr><td>TGV</td><td>Gare Montparnasse : Bretagne, Aquitaine, Espagne</td></tr>
+    </table>
+    <p class="reseau__note mono">HUB PRINCIPAL : DENFERT-ROCHEREAU — M4 + M6 + RER B, SOUS L'ŒIL DU LION</p>
+  </div>
+</section>
+
+<!-- ════════ 08 PRATIQUE ════════ -->
+<section id="pratique" class="section">
+  <div class="section__head">
+    <span class="section__index mono">08</span>
+    <h2>ANNUAIRE OPÉRATIONNEL</h2>
+    <span class="section__tag mono">[ SERVICES ]</span>
+  </div>
+  <div class="cards cards--3">
+    <article class="panel card reveal">
+      <span class="card__id mono">SRV-01</span>
+      <h3>MAIRIE DU 14E</h3>
+      <p class="mono small">2 place Ferdinand-Brunot<br>75014 Paris<br>mairie14.paris.fr · 3975</p>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">SRV-02</span>
+      <h3>URGENCES</h3>
+      <p class="mono small">17 POLICE · 18 POMPIERS<br>15 SAMU · 112 URGENCE UE<br>Commissariat : 114 av. du Maine</p>
+    </article>
+    <article class="panel card reveal">
+      <span class="card__id mono">SRV-03</span>
+      <h3>BIBLIOTHÈQUES</h3>
+      <p class="mono small">Aimé Césaire (Plaisance)<br>Georges Brassens (rue Gassendi)<br>Benoîte Groult (av. du Maine)</p>
+    </article>
+  </div>
+  <div class="panel reveal agenda">
+    <h3 class="panel__title">SIGNAUX RÉCURRENTS — AGENDA DU SECTEUR</h3>
+    <ul class="datalist">
+      <li><span class="mono gold">CHAQUE DIMANCHE</span> — marché de la création, boulevard Edgar-Quinet</li>
+      <li><span class="mono gold">CHAQUE WEEK-END</span> — puces de Vanves, dès l'aube</li>
+      <li><span class="mono gold">JUIN</span> — fête de la rue Daguerre &amp; festivals de quartier Pernety</li>
+      <li><span class="mono gold">ÉTÉ</span> — cinéma &amp; concerts au parc Montsouris, kiosque à musique</li>
+      <li><span class="mono gold">OCTOBRE</span> — Nuit Blanche : les artistes du 14e ouvrent leurs ateliers</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer class="footer">
+  <div class="footer__sigil" aria-hidden="true">▲</div>
+  <p class="mono">LION·14 — PLATEFORME TERRITORIALE DU XIV<sup>e</sup> ARRONDISSEMENT</p>
+  <p class="mono dim">48.8339° N — 2.3265° E · LE LION VEILLE · <span id="year"></span></p>
+  <p class="mono dim small">Données indicatives, à vérifier auprès des sources officielles (INSEE, Ville de Paris).</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
